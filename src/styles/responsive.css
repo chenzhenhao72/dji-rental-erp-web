@@ -1,0 +1,24 @@
+@media (max-width: 767px) {
+  :root {
+    --workbench-mobile-nav-height: 64px;
+  }
+
+  .workbench-main {
+    padding-bottom: calc(var(--workbench-mobile-nav-height) + var(--workbench-safe-area-bottom) + 16px);
+  }
+
+  .workbench-mobile-nav {
+    padding-bottom: var(--workbench-safe-area-bottom);
+  }
+
+  .workbench-icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .workbench-main-inner {
+    width: 100%;
+  }
+}

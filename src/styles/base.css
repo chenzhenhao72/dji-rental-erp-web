@@ -1,0 +1,144 @@
+html,
+body,
+#app {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+html { background: var(--workbench-canvas); }
+
+body {
+  background:
+    radial-gradient(circle at 88% -10%, color-mix(in srgb, var(--workbench-primary) 7%, transparent) 0, transparent 32rem),
+    var(--workbench-canvas);
+  color: var(--workbench-text);
+  font-family: var(--workbench-font);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+:where(.workbench-shell, .workbench-page, .workbench-data-surface) { font-variant-numeric: tabular-nums; }
+
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--workbench-primary) 34%, transparent);
+  outline-offset: 2px;
+}
+
+.workbench-glass {
+  background: var(--workbench-glass);
+  border-color: var(--workbench-glass-border);
+  -webkit-backdrop-filter: var(--workbench-glass-blur);
+  backdrop-filter: var(--workbench-glass-blur);
+}
+
+/* Quiet, reusable liquid material for business cards. Keep it softer than chrome glass. */
+.workbench-liquid-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 92% -18%, color-mix(in srgb, var(--workbench-liquid-accent, var(--workbench-primary)) 25%, transparent), transparent 56%),
+    linear-gradient(145deg, color-mix(in srgb, var(--workbench-liquid-highlight) 82%, transparent), color-mix(in srgb, var(--workbench-liquid-tint) 78%, var(--workbench-glass)) 58%, color-mix(in srgb, var(--workbench-liquid-tint) 54%, var(--workbench-glass)));
+  border-color: color-mix(in srgb, var(--workbench-glass-border) 78%, var(--workbench-divider));
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 82%, transparent), 0 14px 30px color-mix(in srgb, var(--workbench-liquid-accent, var(--workbench-primary)) 11%, transparent);
+}
+
+.workbench-liquid-card::after {
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(132deg, color-mix(in srgb, var(--workbench-liquid-highlight) 62%, transparent), transparent 30%, transparent 72%, color-mix(in srgb, var(--workbench-primary) 5%, transparent));
+  content: '';
+  pointer-events: none;
+}
+
+.workbench-liquid-card > * { position: relative; z-index: 1; }
+
+html.dark .workbench-liquid-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .055), 0 16px 36px rgba(0, 0, 0, .22);
+}
+
+.workbench-skip-link {
+  position: fixed;
+  left: 16px;
+  top: 12px;
+  z-index: 3000;
+  padding: 10px 14px;
+  border-radius: var(--workbench-control-radius);
+  background: var(--workbench-primary);
+  color: var(--workbench-on-primary);
+  font-weight: 750;
+  transform: translateY(-180%);
+  transition: transform var(--workbench-motion-fast);
+}
+.workbench-skip-link:focus { transform: translateY(0); }
+
+.workbench-icon-button {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--workbench-divider) 76%, transparent);
+  border-radius: var(--workbench-control-radius);
+  background: color-mix(in srgb, var(--workbench-surface-raised) 88%, transparent);
+  color: var(--workbench-text-muted);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 76%, transparent);
+  cursor: pointer;
+  transition: background-color var(--workbench-motion-fast), border-color var(--workbench-motion-fast), color var(--workbench-motion-fast), transform var(--workbench-motion-fast), box-shadow var(--workbench-motion-fast);
+}
+.workbench-icon-button:hover { color: var(--workbench-primary); background: var(--workbench-primary-soft); border-color: var(--workbench-primary-border); }
+.workbench-icon-button:active { transform: scale(0.96); }
+
+html.dark .workbench-icon-button { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Mobile business cards use clear, stable surfaces. Semantic dashboard fills remain explicit in their owning components. */
+@media (max-width: 767px) {
+  .workbench-liquid-card {
+    background-color: var(--workbench-surface);
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .workbench-liquid-card::after { display: none; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --workbench-glass-opacity: .94; --workbench-glass-blur: none; }
+  .workbench-glass,
+  .workbench-liquid-card {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .workbench-liquid-card { background: color-mix(in srgb, var(--workbench-surface-raised) 94%, transparent); }
+  .workbench-liquid-card::after { display: none; }
+}
+
+@media (prefers-contrast: more) {
+  :root { --workbench-divider: #aab4c2; --workbench-glass-opacity: .94; }
+  .workbench-glass,
+  .workbench-liquid-card { border-color: currentColor; }
+}

@@ -1,0 +1,271 @@
+/* Final semantic compatibility layer. These selectors intentionally cover the
+   retained legacy !important rules without reintroducing product gradients. */
+.el-button.el-button--primary:not(.is-plain):not(.is-link),
+.el-button.el-button--primary.is-selected,
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background-color: var(--workbench-primary) !important;
+  background-image: none !important;
+  border-color: var(--workbench-primary) !important;
+  color: var(--workbench-on-primary) !important;
+  box-shadow: 0 2px 8px var(--workbench-primary-shadow) !important;
+}
+
+.el-button.el-button--primary:not(.is-plain):not(.is-link):not(.is-disabled):not(:disabled):hover,
+.el-button.el-button--primary.is-selected:hover,
+.el-radio-button__original-radio:checked + .el-radio-button__inner:hover {
+  background-color: var(--workbench-primary-hover) !important;
+  background-image: none !important;
+  border-color: var(--workbench-primary-hover) !important;
+  box-shadow: 0 5px 16px var(--workbench-primary-shadow) !important;
+}
+
+.el-button.el-button--primary.is-plain,
+.el-button.el-button--primary.is-link {
+  background-color: var(--workbench-primary-soft) !important;
+  background-image: none !important;
+  border-color: var(--workbench-primary-border) !important;
+  color: var(--workbench-primary) !important;
+  box-shadow: none !important;
+}
+
+.el-button.el-button--primary.is-plain:not(.is-disabled):not(:disabled):hover,
+.el-button.el-button--primary.is-link:not(.is-disabled):not(:disabled):hover {
+  background-color: var(--workbench-primary-soft-hover) !important;
+  border-color: var(--workbench-primary) !important;
+  color: var(--workbench-primary-hover) !important;
+}
+
+.el-button.el-button--primary.is-disabled,
+.el-button.el-button--primary:disabled {
+  background-color: var(--workbench-primary-disabled) !important;
+  background-image: none !important;
+  border-color: var(--workbench-primary-disabled-border) !important;
+  color: var(--workbench-on-primary-disabled) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+/* One semantic button language for every retained business page.  The default
+   action is deliberately tinted too, so secondary actions no longer disappear
+   as plain white rectangles beside primary actions. */
+html body .el-button.el-button--default:not(.is-link):not(.is-text):not(.is-disabled):not(:disabled) {
+  background-color: color-mix(in srgb, var(--workbench-primary) 6%, var(--workbench-surface)) !important;
+  background-image: none !important;
+  border-color: color-mix(in srgb, var(--workbench-primary) 20%, var(--workbench-divider)) !important;
+  color: var(--workbench-text) !important;
+  box-shadow: 0 2px 7px color-mix(in srgb, var(--workbench-primary) 6%, transparent) !important;
+}
+html body .el-button.el-button--default:not(.is-link):not(.is-text):not(.is-disabled):not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--workbench-primary) 11%, var(--workbench-surface)) !important;
+  border-color: color-mix(in srgb, var(--workbench-primary) 36%, var(--workbench-divider)) !important;
+  color: var(--workbench-primary) !important;
+}
+
+.el-button,
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: var(--workbench-control-radius) !important;
+}
+
+/* Element Plus 把透明 placeholder 叠在可访问的 combobox input 上方。
+   鼠标视觉上点的是输入框，但命中元素会变成 placeholder；让它仅负责
+   展示，点击与自动化辅助操作统一落到真实 combobox。 */
+.el-select__placeholder {
+  pointer-events: none;
+}
+
+.el-card { border-radius: var(--workbench-inner-radius) !important; }
+.el-dialog { border-radius: var(--workbench-panel-radius) !important; }
+
+.el-tag {
+  border-radius: var(--workbench-chip-radius) !important;
+}
+
+html body .el-button.el-button--primary:not(.is-plain):not(.is-link):not(.is-disabled):not(:disabled):hover {
+  background-color: var(--workbench-primary-hover) !important;
+  background-image: none !important;
+}
+
+html body .el-button.el-button--primary.is-plain,
+html body .el-button.el-button--primary.is-link {
+  background-color: var(--workbench-primary-soft) !important;
+  background-image: none !important;
+  border-color: var(--workbench-primary-border) !important;
+  color: var(--workbench-primary) !important;
+}
+
+html body .el-button.el-button--primary.is-plain:not(.is-disabled):not(:disabled):hover,
+html body .el-button.el-button--primary.is-link:not(.is-disabled):not(:disabled):hover {
+  background-color: var(--workbench-primary-soft-hover) !important;
+  color: var(--workbench-primary-hover) !important;
+}
+
+html body .el-button.el-button--primary.is-disabled,
+html body .el-button.el-button--primary:disabled {
+  background-color: var(--workbench-primary-disabled) !important;
+  background-image: none !important;
+  border-color: var(--workbench-primary-disabled-border) !important;
+  color: var(--workbench-on-primary-disabled) !important;
+}
+
+html.dark body .el-button.el-button--primary.is-plain,
+html.dark body .el-button.el-button--primary.is-link {
+  background-color: var(--workbench-primary-soft) !important;
+  background-image: none !important;
+  border-color: var(--workbench-primary-border) !important;
+  color: var(--workbench-primary) !important;
+}
+
+html.dark body .el-button.el-button--primary.is-disabled,
+html.dark body .el-button.el-button--primary:disabled {
+  background-color: var(--workbench-primary-disabled) !important;
+  background-image: none !important;
+  color: var(--workbench-on-primary-disabled) !important;
+}
+
+/* Authenticated component surfaces resolve from one Workbench semantic
+   palette in both themes. The explicit selectors close retained scoped and
+   legacy !important rules without adding a second visual language. */
+html body .page-container,
+html body .el-card,
+html body .section-card {
+  background-color: var(--workbench-surface) !important;
+  background-image: none !important;
+  border-color: var(--workbench-divider) !important;
+}
+
+html body .el-table {
+  --el-table-bg-color: var(--workbench-surface);
+  --el-table-tr-bg-color: var(--workbench-surface);
+  --el-table-header-bg-color: var(--workbench-canvas);
+  --el-table-row-hover-bg-color: var(--workbench-surface-raised);
+  --el-table-border-color: var(--workbench-divider);
+}
+
+html body .el-table .el-table__header th.el-table__cell,
+html body .el-table .el-table__header th.el-table-fixed-column--left,
+html body .el-table .el-table__header th.el-table-fixed-column--right {
+  background-color: var(--workbench-canvas) !important;
+  background-image: none !important;
+  border-color: var(--workbench-divider) !important;
+}
+
+html body .el-table .el-table__body td.el-table__cell,
+html body .el-table .el-table__body td.el-table-fixed-column--left,
+html body .el-table .el-table__body td.el-table-fixed-column--right {
+  background-color: var(--workbench-surface) !important;
+  background-image: none !important;
+  border-color: var(--workbench-divider) !important;
+}
+
+html body .el-table--striped .el-table__body tr.el-table__row--striped > td.el-table__cell,
+html body .el-table--striped .el-table__body tr.el-table__row--striped > td.el-table-fixed-column--left,
+html body .el-table--striped .el-table__body tr.el-table__row--striped > td.el-table-fixed-column--right {
+  background-color: color-mix(in srgb, var(--workbench-surface-raised) 68%, var(--workbench-surface)) !important;
+  background-image: none !important;
+}
+
+html body .el-table .el-table__body tr:hover > td.el-table__cell,
+html body .el-table .el-table__body tr:hover > td.el-table-fixed-column--left,
+html body .el-table .el-table__body tr:hover > td.el-table-fixed-column--right {
+  background-color: var(--workbench-surface-raised) !important;
+  background-image: none !important;
+}
+
+/* 租赁订单表使用同一行的状态色，固定操作列继承同一变量而不是默认白底。 */
+html body .order-list-page .order-ledger-table .el-table__body tr > td.el-table__cell {
+  background-color: var(--order-row-status-background, var(--workbench-surface)) !important;
+}
+
+html body .order-list-page .order-ledger-table .el-table__body tr.risk-alert-row > td.el-table__cell {
+  background-color: var(--order-row-status-background, var(--workbench-surface)) !important;
+}
+
+html body .order-list-page .order-ledger-table .el-table__body tr:hover > td.el-table__cell {
+  background-color: var(--order-row-status-background, var(--workbench-surface)) !important;
+}
+
+/* 订单台账统一使用工作台灰色画布，固定操作表头不再混入白色表面。 */
+html body .order-list-page .order-ledger-table .el-table__header th.el-table__cell {
+  background-color: var(--workbench-canvas) !important;
+}
+
+html body .el-input__wrapper,
+html body .el-select .el-input__wrapper,
+html body .el-select__wrapper,
+html body .el-date-editor.el-input__wrapper,
+html body .el-textarea__inner {
+  background-color: var(--workbench-surface-raised) !important;
+  background-image: none !important;
+  border-color: var(--workbench-divider) !important;
+}
+
+/* Element Plus 数字输入框的加减控件通过 input 内边距留出位置。页面级
+   输入样式曾把这个内边距压成通用值，导致数值与左侧减号发生重叠。这里在
+   语义兼容层统一恢复控件占位，所有表单弹窗共用这一套规则。 */
+html body .el-input-number:not(.is-controls-right):not(.is-without-controls) .el-input__wrapper {
+  padding-left: 42px !important;
+  padding-right: 42px !important;
+}
+html body .el-input-number.el-input-number--large:not(.is-controls-right):not(.is-without-controls) .el-input__wrapper {
+  padding-left: 47px !important;
+  padding-right: 47px !important;
+}
+html body .el-input-number.el-input-number--small:not(.is-controls-right):not(.is-without-controls) .el-input__wrapper {
+  padding-left: 31px !important;
+  padding-right: 31px !important;
+}
+html body .el-input-number.is-controls-right .el-input__wrapper {
+  padding-left: 12px !important;
+  padding-right: 42px !important;
+}
+html body .el-input-number.is-without-controls .el-input__wrapper {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+
+html body .el-dialog {
+  --el-dialog-bg-color: var(--workbench-surface);
+  background-color: var(--workbench-surface) !important;
+  background-image: none !important;
+  border-color: var(--workbench-divider) !important;
+}
+
+html body .el-dialog__header {
+  background-color: var(--workbench-surface-raised) !important;
+  background-image: none !important;
+  border-color: var(--workbench-divider) !important;
+}
+
+html body .el-dialog__body,
+html body .el-dialog__footer {
+  background-color: var(--workbench-surface) !important;
+  background-image: none !important;
+  border-color: var(--workbench-divider) !important;
+}
+
+html body .el-dropdown-menu,
+html body .el-select-dropdown,
+html body .el-picker-panel {
+  background-color: var(--workbench-surface-raised) !important;
+  background-image: none !important;
+  border-color: var(--workbench-divider) !important;
+}
+
+html body .el-dropdown-menu__item:hover,
+html body .el-select-dropdown__item.hover {
+  background-color: var(--workbench-canvas) !important;
+  background-image: none !important;
+}
+
+html body .pagination {
+  background-color: var(--workbench-canvas) !important;
+  background-image: none !important;
+  border-color: var(--workbench-divider) !important;
+}
+
+html body .el-pagination .el-pager li:not(.is-active) {
+  background-color: var(--workbench-surface-raised) !important;
+  background-image: none !important;
+}

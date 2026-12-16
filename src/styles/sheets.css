@@ -1,0 +1,140 @@
+/* Class-scoped Element Plus dialog layout. Task views opt in through
+   custom-class="workbench-sheet"; unrelated dialogs keep their own geometry. */
+/* Desktop and mobile share one containment rule: the overlay owns the viewport,
+   while a long form scrolls inside its body and keeps the footer actionable. */
+html body .el-overlay-dialog {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: max(12px, env(safe-area-inset-top, 0px))
+    max(12px, env(safe-area-inset-right, 0px))
+    max(12px, env(safe-area-inset-bottom, 0px))
+    max(12px, env(safe-area-inset-left, 0px));
+}
+
+.workbench-sheet.el-dialog {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: min(92dvh, 920px);
+  margin: auto !important;
+  overflow: hidden;
+  border: 1px solid var(--workbench-divider);
+  background: var(--workbench-surface);
+  box-shadow: var(--workbench-shadow);
+}
+
+.workbench-sheet.el-dialog .el-dialog__header {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 64px 16px 20px;
+  border-bottom: 1px solid var(--workbench-divider);
+  background: var(--workbench-surface-raised);
+}
+
+.workbench-sheet.el-dialog .el-dialog__headerbtn {
+  top: 10px !important;
+  right: 12px !important;
+  transform: none !important;
+  width: 44px !important;
+  height: 44px !important;
+}
+
+.workbench-sheet.el-dialog .el-dialog__body {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px 20px;
+}
+
+.workbench-sheet.el-dialog .el-dialog__footer {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 12px 20px calc(12px + var(--workbench-safe-area-bottom, env(safe-area-inset-bottom, 0px)));
+  border-top: 1px solid var(--workbench-divider);
+  background: var(--workbench-surface-raised);
+}
+
+.workbench-sheet.el-dialog .el-dialog__footer .el-button {
+  min-height: 40px;
+}
+
+@media (max-width: 767px) {
+  /* Every mobile dialog is centered inside a padded overlay.  The panel owns
+     its scroll, so the page and the bottom navigation never become the
+     dialog's scrolling surface. */
+  html body .el-overlay-dialog {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: max(12px, env(safe-area-inset-top, 0px))
+      max(12px, env(safe-area-inset-right, 0px))
+      max(12px, env(safe-area-inset-bottom, 0px))
+      max(12px, env(safe-area-inset-left, 0px));
+  }
+
+  .workbench-sheet.el-dialog {
+    width: min(var(--el-dialog-width, 680px), 100%) !important;
+    max-width: 100% !important;
+    height: auto;
+    max-height: 100%;
+    margin: auto !important;
+    border: 1px solid var(--workbench-divider);
+    border-radius: var(--workbench-panel-radius) !important;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .workbench-sheet.el-dialog .el-dialog__header {
+    padding: 14px 60px 14px 16px;
+  }
+
+  .workbench-sheet.el-dialog .el-dialog__headerbtn {
+    top: 6px !important;
+    right: max(8px, env(safe-area-inset-right, 8px)) !important;
+  }
+
+  .workbench-sheet.el-dialog .el-dialog__body {
+    padding: 14px 16px;
+  }
+
+  .workbench-sheet.el-dialog .el-dialog__footer {
+    padding: 10px 16px calc(10px + var(--workbench-safe-area-bottom, env(safe-area-inset-bottom, 0px)));
+  }
+
+  .workbench-sheet.el-dialog .el-dialog__footer .el-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .workbench-sheet.el-dialog .el-row {
+    row-gap: 0;
+  }
+
+  .workbench-sheet.el-dialog [class*="el-col-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+
+  .workbench-sheet.el-dialog.workbench-sheet--focused {
+    width: min(var(--el-dialog-width, 420px), var(--workbench-focused-sheet-width, 420px), 100%) !important;
+    max-width: min(var(--workbench-focused-sheet-width, 420px), 100%) !important;
+    height: auto;
+    max-height: 100%;
+    margin: auto !important;
+    border: 1px solid var(--workbench-divider);
+    border-radius: var(--workbench-panel-radius) !important;
+  }
+
+  .workbench-sheet.el-dialog.workbench-sheet--compact { max-width: min(480px, 100%) !important; }
+  .workbench-sheet.el-dialog.workbench-sheet--standard { max-width: min(680px, 100%) !important; }
+  .workbench-sheet.el-dialog.workbench-sheet--wide { max-width: 100% !important; }
+  .workbench-sheet--label { --workbench-focused-sheet-width: 380px; }
+  .workbench-sheet--scan { --workbench-focused-sheet-width: 420px; }
+}

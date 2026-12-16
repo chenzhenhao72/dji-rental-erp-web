@@ -1,0 +1,1201 @@
+/* ============================================
+   DJI ERP 暗色模式 — 全暗覆盖
+   覆盖 common.css :root 变量 + Element Plus 变量
+============================================ */
+
+/* --- CSS 变量全量覆盖 --- */
+html.dark {
+  /* Apple 清透主题色（暗色版本） */
+  --primary:       #6ea0ff;
+  --primary-hover: #8bb4ff;
+  --primary-light: rgba(110, 160, 255, 0.12);
+  --primary-dark:  #5487e8;
+  --success:       #34d399;
+  --success-light: rgba(52, 211, 153, 0.12);
+  --warning:       #fbbf24;
+  --warning-light: rgba(251, 191, 36, 0.12);
+  --danger:        #f87171;
+  --danger-light:  rgba(248, 113, 113, 0.12);
+  --info:          #6ea0ff;
+  --info-light:    rgba(110, 160, 255, 0.12);
+
+  /* 项目表面色 — 全暗，无白色 */
+  --bg-page:       var(--workbench-canvas);
+  --bg-card:       var(--workbench-surface);
+  --bg-hover:      var(--workbench-surface-raised);
+
+  --border:        var(--workbench-divider);
+  --border-light:  var(--workbench-divider);
+
+  --text-1:        var(--workbench-text);
+  --text-2:        var(--workbench-text-muted);
+  --text-3:        #64748b;
+
+  --sidebar-bg:    var(--workbench-nav);
+  --sidebar-item-hover: color-mix(in srgb, var(--workbench-nav-text) 10%, var(--workbench-nav));
+  --sidebar-active-bg:   color-mix(in srgb, var(--workbench-nav-text) 14%, var(--workbench-nav));
+
+  --shadow-sm:     0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md:     0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg:     0 8px 32px rgba(0,0,0,0.5);
+  --shadow-xl:     0 16px 48px rgba(0,0,0,0.6);
+
+  /* Element Plus 表面/边框/文字全量覆盖 */
+  --el-bg-color: var(--bg-card);
+  --el-bg-color-overlay: var(--workbench-surface-raised);
+  --el-bg-color-page: var(--bg-page);
+  --el-text-color-primary: var(--text-1);
+  --el-text-color-regular: var(--text-2);
+  --el-text-color-secondary: var(--text-2);
+  --el-text-color-placeholder: var(--text-3);
+  --el-border-color: var(--border);
+  --el-border-color-light: var(--border-light);
+  --el-border-color-lighter: var(--border);
+  --el-border-color-extra-light: var(--border);
+  --el-fill-color: var(--workbench-surface-raised);
+  --el-fill-color-light: var(--workbench-surface-raised);
+  --el-fill-color-lighter: var(--workbench-surface-raised);
+  --el-fill-color-blank: var(--bg-card);
+  --el-fill-color-dark: var(--workbench-canvas);
+  --el-mask-color: rgba(0,0,0,0.6);
+}
+
+/* --- 页面容器 --- */
+html.dark .page-container {
+  background: var(--workbench-surface);
+  border-color: var(--border) !important;
+}
+html.dark .page-container:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;
+}
+html.dark .page-header h3 {
+  color: var(--text-1);
+}
+
+/* --- 搜索栏 --- */
+html.dark .search-bar {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+html.dark .page-header {
+  border-bottom-color: var(--border) !important;
+}
+
+/* --- Element Plus 卡片 --- */
+html.dark .el-card {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+/* --- Control 卡片 (Console) --- */
+html.dark .stat-card {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+html.dark .stat-card .stat-label {
+  color: var(--text-2);
+}
+html.dark .stat-card .stat-value {
+  color: var(--text-1);
+}
+
+/* --- 表格 --- */
+html.dark .el-table {
+  --el-table-bg-color: var(--bg-card);
+  --el-table-tr-bg-color: var(--bg-card);
+  --el-table-header-bg-color: var(--workbench-canvas);
+  --el-table-border-color: var(--border);
+  --el-table-text-color: var(--text-1);
+  --el-table-header-text-color: var(--text-2);
+}
+html.dark .el-table__body tr:hover > td {
+  --el-table-tr-bg-color: var(--workbench-surface-raised) !important;
+}
+html.dark .el-table__empty-text {
+  color: var(--text-3);
+}
+html.dark .el-table__header th {
+  background: var(--workbench-canvas) !important;
+  color: var(--text-2) !important;
+}
+html.dark .el-table .el-table__body td.el-table__cell {
+  background: var(--workbench-surface) !important;
+  border-bottom-color: var(--workbench-divider) !important;
+}
+html.dark .el-table--striped .el-table__body tr.el-table__row--striped td {
+  background: color-mix(in srgb, var(--workbench-surface-raised) 68%, var(--workbench-surface)) !important;
+}
+html.dark .el-table .el-table__body tr:hover > td {
+  background: var(--workbench-surface-raised) !important;
+}
+/* EP2 sticky 固定列默认 background:inherit，半透明 hover/斑马纹会透出横滑内容 */
+html.dark .el-table .el-table__body td.el-table-fixed-column--left,
+html.dark .el-table .el-table__body td.el-table-fixed-column--right,
+html.dark .el-table .el-table__header th.el-table-fixed-column--left,
+html.dark .el-table .el-table__header th.el-table-fixed-column--right {
+  background-color: var(--bg-card) !important;
+}
+html.dark .el-table .el-table__header th.el-table-fixed-column--left,
+html.dark .el-table .el-table__header th.el-table-fixed-column--right {
+  background-color: var(--workbench-canvas) !important;
+}
+html.dark .el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--left,
+html.dark .el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--right {
+  background-color: var(--workbench-surface-raised) !important;
+}
+html.dark .el-table .el-table__body tr:hover > td.el-table-fixed-column--left,
+html.dark .el-table .el-table__body tr:hover > td.el-table-fixed-column--right {
+  background-color: var(--bg-hover) !important;
+}
+
+/* --- 分页 --- */
+html.dark .el-pagination {
+  --el-pagination-bg-color: transparent;
+  --el-pagination-text-color: var(--text-2);
+  --el-pagination-button-bg-color: var(--bg-card);
+  --el-pagination-button-hover-bg-color: var(--workbench-surface-raised);
+}
+html.dark .el-pager li {
+  background: var(--workbench-surface-raised);
+}
+html.dark .el-pager li:hover {
+  color: var(--primary) !important;
+}
+html.dark .el-pager li.is-active {
+  background: var(--primary) !important;
+  color: #fff !important;
+}
+
+/* --- 输入框/选择器 --- */
+html.dark .el-input__wrapper {
+  background: var(--workbench-surface-raised);
+  box-shadow: 0 0 0 1px var(--border) inset;
+}
+html.dark .el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--primary) inset !important;
+}
+html.dark .el-input__inner {
+  color: var(--text-1);
+}
+html.dark .el-input__inner::placeholder {
+  color: var(--text-3);
+}
+html.dark .el-select .el-input__wrapper {
+  background: var(--workbench-surface-raised);
+}
+html.dark .el-select__wrapper { background: var(--workbench-surface-raised); }
+html.dark .el-select-dropdown {
+  background: var(--workbench-surface-raised);
+  border-color: var(--border);
+}
+html.dark .el-select-dropdown__item {
+  color: var(--text-1);
+}
+html.dark .el-select-dropdown__item.hover {
+  background: var(--workbench-canvas);
+}
+html.dark .el-select-dropdown__item.selected {
+  color: var(--primary);
+}
+
+/* --- 日期选择器 --- */
+html.dark .el-date-editor .el-input__wrapper {
+  background: var(--workbench-surface-raised);
+}
+html.dark .el-picker-panel {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+html.dark .el-date-table td .el-date-table-cell__text {
+  color: var(--text-1);
+}
+html.dark .el-date-table td.today .el-date-table-cell__text {
+  color: var(--primary);
+}
+
+/* --- 弹窗 --- */
+html.dark .el-dialog {
+  --el-dialog-bg-color: var(--bg-card);
+  border: 1px solid var(--border);
+}
+html.dark .el-dialog__title {
+  color: var(--text-1);
+}
+html.dark .el-dialog__header {
+  background: var(--workbench-surface-raised) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+html.dark .el-dialog__footer {
+  border-top: 1px solid var(--border) !important;
+}
+html.dark .el-overlay-dialog {
+  background: rgba(0,0,0,0.6);
+}
+
+/* --- 标签 --- */
+html.dark .el-tag {
+  --el-tag-bg-color: rgba(110, 160, 255, 0.12);
+  --el-tag-text-color: #b9ceff;
+  --el-tag-border-color: rgba(110, 160, 255, 0.25);
+}
+html.dark .el-tag.el-tag--success {
+  --el-tag-bg-color: rgba(52, 211, 153, 0.12);
+  --el-tag-text-color: #6ee7b7;
+  --el-tag-border-color: rgba(52, 211, 153, 0.25);
+}
+html.dark .el-tag.el-tag--warning {
+  --el-tag-bg-color: rgba(251, 191, 36, 0.12);
+  --el-tag-text-color: #fde68a;
+  --el-tag-border-color: rgba(251, 191, 36, 0.25);
+}
+html.dark .el-tag.el-tag--danger {
+  --el-tag-bg-color: rgba(248, 113, 113, 0.12);
+  --el-tag-text-color: #fca5a5;
+  --el-tag-border-color: rgba(248, 113, 113, 0.25);
+}
+
+/* --- 按钮 --- */
+html.dark .el-button--primary {
+  background: linear-gradient(135deg, #6ea0ff, #5487e8) !important;
+  box-shadow: 0 2px 8px rgba(110,160,255,0.2) !important;
+}
+html.dark .el-button--primary:hover {
+  box-shadow: 0 6px 20px rgba(110,160,255,0.3) !important;
+  background: linear-gradient(135deg, #8bb4ff, #5487e8) !important;
+}
+html.dark .el-button.is-link {
+  color: var(--primary);
+}
+html.dark .el-button.is-link:hover {
+  color: var(--primary-hover);
+}
+html.dark .el-button.is-link.el-button--primary {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+html.dark .el-button.is-link.el-button--primary:hover {
+  background: rgba(110,160,255,0.2);
+}
+
+/* --- 下拉菜单 --- */
+html.dark .el-dropdown-menu {
+  background: var(--workbench-surface-raised) !important;
+  border-color: var(--border) !important;
+}
+html.dark .el-dropdown-menu__item {
+  color: var(--text-1) !important;
+}
+html.dark .el-dropdown-menu__item:hover {
+  background: var(--workbench-canvas) !important;
+  color: var(--primary) !important;
+}
+
+/* --- 侧边栏 (Home.vue) --- */
+html.dark .aside {
+  background: var(--sidebar-bg) !important;
+}
+html.dark .aside .logo-text {
+  color: var(--text-1);
+}
+html.dark .el-menu {
+  background: transparent !important;
+  border-right: none !important;
+}
+html.dark .el-menu-item {
+  color: var(--text-2) !important;
+}
+html.dark .el-menu-item:hover {
+  background: var(--sidebar-item-hover) !important;
+  color: var(--text-1) !important;
+}
+html.dark .el-menu-item.is-active {
+  background: linear-gradient(135deg, rgba(110,160,255,0.25), rgba(110,160,255,0.08)) !important;
+  color: #fff !important;
+}
+html.dark .el-menu-item.is-active::before {
+  box-shadow: 0 0 8px rgba(110,160,255,0.4) !important;
+}
+html.dark .el-sub-menu.is-active > .el-sub-menu__title {
+  background: linear-gradient(135deg, rgba(110,160,255,0.2), transparent) !important;
+  color: #fff !important;
+}
+html.dark .el-sub-menu.is-active > .el-sub-menu__title::before {
+  box-shadow: 0 0 8px rgba(110,160,255,0.4) !important;
+}
+html.dark .el-sub-menu__title {
+  color: var(--text-2) !important;
+}
+html.dark .el-sub-menu__title:hover {
+  background: var(--sidebar-item-hover) !important;
+}
+html.dark .el-sub-menu .el-menu {
+  background: rgba(0,0,0,0.15) !important;
+}
+
+/* --- 顶部栏 --- */
+html.dark .header {
+  background: color-mix(in srgb, var(--workbench-surface-raised) 92%, transparent) !important;
+  border-bottom: 1px solid var(--border) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+html.dark .breadcrumb-text {
+  color: var(--text-1) !important;
+}
+html.dark .user-card .user-name {
+  color: var(--text-1);
+}
+html.dark .user-card .user-role {
+  color: var(--text-2);
+}
+html.dark .header-divider {
+  background: var(--border) !important;
+}
+html.dark .collapse-btn {
+  color: var(--text-2);
+}
+html.dark .collapse-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-1);
+}
+
+/* --- 页脚 --- */
+html.dark .footer {
+  border-top-color: var(--border) !important;
+}
+html.dark .footer span {
+  color: var(--text-3);
+}
+html.dark .footer a {
+  color: var(--text-3) !important;
+}
+html.dark .footer a:hover {
+  color: var(--primary) !important;
+}
+
+/* --- Switch 开关 --- */
+html.dark .el-switch.is-checked .el-switch__core {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+/* --- 表单 --- */
+html.dark .el-form-item__label {
+  color: var(--text-1) !important;
+}
+html.dark .el-radio__label {
+  color: var(--text-1);
+}
+
+/* --- 标签 hover --- */
+html.dark .el-tag:hover {
+  filter: brightness(1.15);
+}
+
+/* --- Alert --- */
+html.dark .el-alert {
+  border: 1px solid var(--border);
+}
+html.dark .el-alert--info {
+  background: rgba(110,160,255,0.08) !important;
+  border-color: rgba(110,160,255,0.2) !important;
+}
+html.dark .el-alert--success {
+  background: rgba(52,211,153,0.08) !important;
+  border-color: rgba(52,211,153,0.2) !important;
+}
+html.dark .el-alert--warning {
+  background: rgba(251,191,36,0.08) !important;
+  border-color: rgba(251,191,36,0.2) !important;
+}
+html.dark .el-alert--error {
+  background: rgba(248,113,113,0.08) !important;
+  border-color: rgba(248,113,113,0.2) !important;
+}
+html.dark .el-alert__title {
+  color: inherit !important;
+}
+
+/* --- Section card --- */
+html.dark .section-card {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+html.dark .section-card:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+html.dark .section-card .card-header {
+  border-bottom-color: var(--border) !important;
+}
+html.dark .section-card .card-header h3 {
+  color: var(--text-1) !important;
+}
+html.dark .section-card .card-header .title-dot {
+  background: linear-gradient(180deg, #6ea0ff, #5487e8) !important;
+}
+
+/* --- Tree --- */
+html.dark .el-tree {
+  background: transparent;
+  color: var(--text-1);
+}
+html.dark .el-tree-node__content:hover {
+  background: var(--primary-light) !important;
+}
+html.dark .el-tree-node.is-current > .el-tree-node__content {
+  background: var(--primary-light) !important;
+}
+
+/* --- Steps --- */
+html.dark .el-step__title {
+  color: var(--text-2) !important;
+}
+html.dark .el-step__title.is-process {
+  color: var(--primary) !important;
+}
+html.dark .el-step__title.is-wait {
+  color: var(--text-3) !important;
+}
+html.dark .el-step__head.is-wait {
+  color: var(--text-3) !important;
+  border-color: var(--text-3) !important;
+}
+
+/* --- 空状态 --- */
+html.dark .el-empty__description p {
+  color: var(--text-3);
+}
+
+/* --- 表头筛选下拉 --- */
+html.dark .el-table-filter {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+html.dark .el-table-filter__bottom {
+  border-top: 1px solid var(--border);
+}
+
+/* --- 骨架屏 --- */
+html.dark .table-skeleton-row {
+  border-bottom-color: var(--border) !important;
+}
+html.dark .table-skeleton-row:first-child {
+  border-bottom-color: var(--border) !important;
+}
+html.dark .el-skeleton.is-animated .el-skeleton__item {
+  --el-skeleton-color: var(--workbench-surface-raised);
+  --el-skeleton-to-color: var(--workbench-surface-raised);
+}
+
+/* --- 通知/消息 --- */
+html.dark .el-message {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+html.dark .el-message .el-message__content {
+  color: var(--text-1);
+}
+html.dark .el-notification {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+html.dark .el-notification__title {
+  color: var(--text-1);
+}
+html.dark .el-notification__content {
+  color: var(--text-2);
+}
+
+/* --- Timeline (Console 使用) --- */
+html.dark .el-timeline-item__timestamp {
+  color: var(--text-3);
+}
+html.dark .el-timeline-item__content {
+  color: var(--text-2);
+}
+
+/* --- 手机端遮罩 --- */
+html.dark .aside-overlay {
+  background: rgba(0,0,0,0.7);
+}
+
+/* --- el-divider --- */
+html.dark .el-divider {
+  border-top-color: var(--border);
+}
+
+/* --- Collapse button --- */
+html.dark .collapse-btn:hover {
+  background: var(--bg-hover) !important;
+  color: var(--primary) !important;
+}
+
+/* --- El tabs --- */
+html.dark .el-tabs__item {
+  color: var(--text-2);
+}
+html.dark .el-tabs__item.is-active {
+  color: var(--primary);
+}
+html.dark .el-tabs__nav-wrap::after {
+  background: var(--border) !important;
+}
+
+/* --- El checkbox / radio --- */
+html.dark .el-checkbox__label,
+html.dark .el-radio__label {
+  color: var(--text-1) !important;
+}
+
+/* --- 统计面板数字 (Console stat value) --- */
+html.dark .stat-value {
+  color: var(--text-1);
+}
+
+/* --- 欢迎卡片 (Console) --- */
+html.dark .welcome-card {
+  background: var(--workbench-surface-raised) !important;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4) !important;
+}
+
+/* ==============================
+   Home.vue scoped CSS 硬编码覆盖
+   ============================== */
+
+html.dark .home-container {
+  background: var(--bg-page);
+}
+html.dark .aside {
+  background: var(--sidebar-bg) !important;
+  border-right-color: rgba(255,255,255,0.04) !important;
+}
+html.dark .logo {
+  border-bottom-color: rgba(255,255,255,0.04) !important;
+}
+html.dark .main {
+  background: var(--workbench-canvas) !important;
+}
+html.dark .user-card:hover {
+  background: var(--bg-hover) !important;
+}
+html.dark .collapse-btn:hover {
+  background: var(--bg-hover) !important;
+  color: var(--primary) !important;
+}
+html.dark .dropdown-arrow {
+  color: var(--text-2) !important;
+}
+html.dark .user-card:hover .dropdown-arrow {
+  color: var(--primary) !important;
+}
+
+/* ==============================
+   common.css 硬编码颜色覆盖
+   ============================== */
+
+/* 按钮链接背景 */
+html.dark .el-button--primary.is-link,
+html.dark .el-button.is-link.el-button--primary {
+  background: rgba(110,160,255,0.12) !important;
+  color: #b9ceff !important;
+}
+html.dark .el-button--primary.is-link:hover,
+html.dark .el-button.is-link.el-button--primary:hover {
+  background: rgba(110,160,255,0.2) !important;
+  color: #b9d8cd !important;
+}
+
+html.dark .el-button--success.is-link,
+html.dark .el-button.is-link.el-button--success {
+  background: rgba(52,211,153,0.12) !important;
+  color: #6ee7b7 !important;
+}
+html.dark .el-button--success.is-link:hover,
+html.dark .el-button.is-link.el-button--success:hover {
+  background: rgba(52,211,153,0.2) !important;
+  color: #a7f3d0 !important;
+}
+
+html.dark .el-button--warning.is-link,
+html.dark .el-button.is-link.el-button--warning {
+  background: rgba(251,191,36,0.12) !important;
+  color: #fde68a !important;
+}
+html.dark .el-button--warning.is-link:hover,
+html.dark .el-button.is-link.el-button--warning:hover {
+  background: rgba(251,191,36,0.2) !important;
+  color: #fef08a !important;
+}
+
+html.dark .el-button--danger.is-link,
+html.dark .el-button.is-link.el-button--danger {
+  background: rgba(248,113,113,0.12) !important;
+  color: #fca5a5 !important;
+}
+html.dark .el-button--danger.is-link:hover,
+html.dark .el-button.is-link.el-button--danger:hover {
+  background: rgba(248,113,113,0.2) !important;
+  color: #fecaca !important;
+}
+
+html.dark .el-button.is-link:not([class*="el-button--"]) {
+  background: var(--bg-hover) !important;
+  color: var(--text-2) !important;
+}
+html.dark .el-button.is-link:not([class*="el-button--"]):hover {
+  background: var(--workbench-surface-raised) !important;
+  color: var(--text-1) !important;
+}
+
+/* 滚动条 */
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(110,160,255,0.2) !important;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(110,160,255,0.4) !important;
+}
+
+/* 状态文字 */
+html.dark .text-success { color: #34d399 !important; }
+html.dark .text-warning { color: #fbbf24 !important; }
+html.dark .text-danger  { color: #f87171 !important; }
+
+/* 利润正负 */
+html.dark .profit-pos { color: #34d399 !important; }
+html.dark .profit-neg { color: #f87171 !important; }
+
+/* 金额颜色 */
+html.dark .amount-green,
+html.dark .text-income { color: #34d399 !important; }
+html.dark .amount-red,
+html.dark .text-expense { color: #f87171 !important; }
+
+/* ==============================
+   Console.vue scoped CSS 覆盖
+   ============================== */
+
+html.dark .stat-card {
+  border-color: var(--border) !important;
+}
+html.dark .stat-icon-primary { background: linear-gradient(135deg, rgba(110,160,255,0.15), rgba(110,160,255,0.08)) !important; color: #b9ceff !important; }
+html.dark .stat-icon-success { background: linear-gradient(135deg, rgba(52,211,153,0.15), rgba(52,211,153,0.08)) !important; color: #6ee7b7 !important; }
+html.dark .stat-icon-warning { background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(251,191,36,0.08)) !important; color: #fde68a !important; }
+html.dark .stat-icon-blue { background: linear-gradient(135deg, rgba(110,160,255,0.15), rgba(110,160,255,0.08)) !important; color: #b9ceff !important; }
+html.dark .stat-icon-orange { background: linear-gradient(135deg, rgba(251,146,60,0.15), rgba(251,146,60,0.08)) !important; color: #fdba74 !important; }
+html.dark .stat-icon-yellow { background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(251,191,36,0.08)) !important; color: #fde68a !important; }
+html.dark .stat-icon-gray { background: var(--bg-hover) !important; color: var(--text-2) !important; }
+
+html.dark .recent-orders-card {
+  border-color: var(--border) !important;
+}
+html.dark .recent-orders-header {
+  border-bottom-color: var(--border) !important;
+}
+html.dark .recent-order-item {
+  border-bottom-color: var(--border-light) !important;
+}
+html.dark .recent-order-item:hover {
+  background: var(--bg-hover) !important;
+}
+
+html.dark .action-icon {
+  border-color: var(--border) !important;
+}
+html.dark .action-icon.blue { background: rgba(110,160,255,0.12) !important; color: #b9ceff !important; }
+html.dark .action-icon.green { background: rgba(52,211,153,0.12) !important; color: #6ee7b7 !important; }
+html.dark .action-icon.yellow { background: rgba(251,191,36,0.12) !important; color: #fde68a !important; }
+html.dark .action-icon.indigo { background: rgba(110,160,255,0.12) !important; color: #b9ceff !important; }
+
+html.dark .chart-card {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+html.dark .chart-container {
+  background: var(--bg-card) !important;
+}
+html.dark .chart-header {
+  border-bottom-color: var(--border) !important;
+}
+
+/* ==============================
+   Console.vue 补充覆盖
+   ============================== */
+
+/* 区块卡片 */
+html.dark .section-card {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+html.dark .section-card:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;
+}
+html.dark .section-card h3 {
+  color: var(--text-1) !important;
+}
+html.dark .card-header {
+  border-bottom-color: var(--border) !important;
+}
+html.dark .title-dot {
+  background: linear-gradient(180deg, #6ea0ff, #5487e8) !important;
+}
+
+/* 日历格子 */
+html.dark .calendar-weekday {
+  color: var(--text-2) !important;
+}
+html.dark .calendar-day.other-month {
+  opacity: 0.2 !important;
+}
+html.dark .day-number {
+  color: var(--text-1) !important;
+}
+html.dark .day-revenue,
+html.dark .day-profit {
+  color: #34d399 !important;
+}
+html.dark .day-pending {
+  color: #fbbf24 !important;
+}
+html.dark .day-expense {
+  color: #f87171 !important;
+}
+html.dark .calendar-legend {
+  border-top-color: var(--border) !important;
+}
+html.dark .legend-item {
+  color: var(--text-2) !important;
+}
+html.dark .legend-dot.green { background: #34d399 !important; }
+html.dark .legend-dot.orange { background: #fbbf24 !important; }
+html.dark .legend-dot.red { background: #f87171 !important; }
+
+/* 快捷操作 */
+html.dark .action-item {
+  background: var(--workbench-surface-raised) !important;
+}
+html.dark .action-item:hover {
+  background: rgba(110,160,255,0.1) !important;
+  border-color: rgba(110,160,255,0.3) !important;
+  box-shadow: 0 4px 16px rgba(110,160,255,0.08) !important;
+}
+html.dark .action-name {
+  color: var(--text-1) !important;
+}
+html.dark .action-desc {
+  color: var(--text-2) !important;
+}
+html.dark .action-arrow {
+  color: var(--text-3) !important;
+}
+html.dark .action-item:hover .action-arrow {
+  color: var(--primary) !important;
+}
+
+/* Badge 标签 */
+html.dark .badge-item {
+  background: rgba(251,191,36,0.12) !important;
+  color: #fbbf24 !important;
+}
+
+/* 统计汇总文字 */
+html.dark .val-green { color: #34d399 !important; }
+html.dark .val-red { color: #f87171 !important; }
+html.dark .cs-green { color: #34d399 !important; }
+html.dark .cs-red { color: #f87171 !important; }
+html.dark .cs-orange { color: #fbbf24 !important; }
+
+/* 金额 */
+html.dark .amount-green { color: #34d399 !important; }
+
+/* ==============================
+   分页器 — 全站统一覆盖
+   ============================== */
+
+html.dark .el-pagination {
+  background: transparent !important;
+}
+html.dark .el-pagination button:disabled {
+  background: transparent !important;
+}
+html.dark .el-pager li {
+  background: var(--bg-hover) !important;
+  color: var(--text-2) !important;
+  border-radius: 6px !important;
+  margin: 0 2px !important;
+  min-width: 30px !important;
+}
+html.dark .el-pager li:hover {
+  color: var(--primary) !important;
+}
+html.dark .el-pager li.is-active {
+  background: linear-gradient(135deg, #5487e8, #466fd0) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(110,160,255,0.25) !important;
+}
+html.dark .btn-prev,
+html.dark .btn-next {
+  background: transparent !important;
+  color: var(--text-2) !important;
+}
+html.dark .btn-prev:hover,
+html.dark .btn-next:hover {
+  color: var(--primary) !important;
+}
+html.dark .el-pagination__total {
+  color: var(--text-2) !important;
+}
+html.dark .el-pagination__jump {
+  color: var(--text-2) !important;
+}
+html.dark .el-pagination__editor.el-input .el-input__wrapper {
+  background: var(--bg-hover) !important;
+}
+html.dark .el-pagination__sizes .el-input__wrapper {
+  background: var(--bg-hover) !important;
+}
+html.dark .el-pagination .el-select .el-input {
+  width: 110px !important;
+}
+
+/* 9 个列表页 scoped .pagination 硬编码覆盖 */
+html.dark .pagination {
+  background: var(--workbench-canvas) !important;
+  border-color: var(--border) !important;
+}
+
+/* CashFlowList 汇总栏 */
+html.dark .summary-bar {
+  background: var(--workbench-surface-raised) !important;
+  border-color: var(--border) !important;
+}
+html.dark .sum-label {
+  background: var(--workbench-surface-raised) !important;
+  color: var(--text-3) !important;
+  border-color: var(--border) !important;
+}
+html.dark .search-bar {
+  background: var(--workbench-canvas) !important;
+  border-color: var(--border) !important;
+}
+
+/* ==============================
+   OpsPlan.vue scoped CSS 覆盖
+   ============================== */
+html.dark .page-container {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+html.dark .page-header {
+  border-bottom-color: var(--border) !important;
+}
+html.dark .page-header h3 {
+  color: var(--text-1) !important;
+}
+html.dark .update-time {
+  color: var(--text-3) !important;
+}
+
+html.dark .sub-tab-bar .el-radio-button__inner {
+  background: var(--bg-hover) !important;
+  border-color: var(--border) !important;
+  color: var(--text-2) !important;
+  box-shadow: none !important;
+}
+html.dark .sub-tab-bar .el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+}
+
+html.dark .section-header {
+  background: var(--bg-hover) !important;
+  border-color: var(--border) !important;
+}
+html.dark .section-title {
+  color: var(--text-1) !important;
+}
+html.dark .section-count {
+  color: var(--text-3) !important;
+}
+html.dark .sub-section-header {
+  color: var(--text-2) !important;
+}
+html.dark .overdue-header {
+  color: #f87171 !important;
+}
+
+html.dark .order-card {
+  background: var(--workbench-surface) !important;
+  border-color: var(--border) !important;
+}
+html.dark .order-card:hover {
+  border-color: var(--workbench-divider) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25) !important;
+}
+html.dark .card-overdue {
+  background: rgba(248,113,113,0.08) !important;
+  border-color: rgba(248,113,113,0.28) !important;
+}
+html.dark .card-overdue:hover {
+  border-color: rgba(248,113,113,0.45) !important;
+}
+
+html.dark .card-order-no,
+html.dark .dialog-order-no,
+html.dark .tracking-value,
+html.dark .log-order-no {
+  color: var(--text-1) !important;
+}
+html.dark .card-niuniu {
+  color: #a78bfa !important;
+}
+html.dark .card-sn,
+html.dark .create-user,
+html.dark .voucher-label,
+html.dark .date-label,
+html.dark .card-dates,
+html.dark .tracking-done,
+html.dark .tracking-timeliness,
+html.dark .log-time,
+html.dark .log-operator,
+html.dark .log-create-user,
+html.dark .tracking-label {
+  color: var(--text-3) !important;
+}
+html.dark .card-info,
+html.dark .card-voucher,
+html.dark .date-value,
+html.dark .summary-value,
+html.dark .log-card-info {
+  color: var(--text-2) !important;
+}
+html.dark .info-divider,
+html.dark .date-divider {
+  color: var(--border) !important;
+}
+html.dark .voucher-file {
+  background: rgba(52,211,153,0.12) !important;
+  color: #34d399 !important;
+}
+html.dark .voucher-file:hover {
+  background: rgba(52,211,153,0.2) !important;
+}
+html.dark .voucher-empty {
+  color: var(--text-3) !important;
+}
+html.dark .card-amount {
+  color: #34d399 !important;
+}
+html.dark .voucher-speed {
+  color: var(--text-2) !important;
+}
+
+html.dark .send-order-summary {
+  border-bottom-color: var(--border) !important;
+}
+html.dark .summary-label {
+  color: var(--text-1) !important;
+}
+html.dark .send-order-form .el-form-item__label {
+  color: var(--text-1) !important;
+}
+
+html.dark .log-card {
+  background: var(--workbench-surface) !important;
+  border-color: var(--border) !important;
+}
+html.dark .log-card:hover {
+  border-color: var(--workbench-divider) !important;
+}
+html.dark .log-card-footer {
+  border-top-color: var(--border) !important;
+}
+
+@media (max-width: 767px) {
+  html.dark .card-info span:not(.create-user),
+  html.dark .log-card-info span {
+    background: var(--bg-hover) !important;
+    color: var(--text-2) !important;
+  }
+  html.dark .card-right {
+    border-top-color: var(--border) !important;
+  }
+}
+
+/* ==============================
+   EquipmentScheduleBoard.vue
+   ============================== */
+html.dark .schedule-board .page-desc {
+  color: var(--text-3) !important;
+}
+html.dark .schedule-board .status-bar {
+  background: var(--bg-hover) !important;
+  border-color: var(--border) !important;
+}
+html.dark .schedule-board .gantt-group,
+html.dark .schedule-board .cat-group-bar {
+  background: var(--workbench-surface-raised) !important;
+  border-top-color: var(--border) !important;
+  border-bottom-color: var(--border) !important;
+  box-shadow: none;
+}
+html.dark .schedule-board .gantt-group .group-mark,
+html.dark .schedule-board .cat-group-bar .group-mark,
+html.dark .schedule-board .hist-group-head .group-mark {
+  background: #64748b !important;
+}
+html.dark .schedule-board .gantt-group .group-name,
+html.dark .schedule-board .cat-group-bar .group-name {
+  color: var(--text-1) !important;
+}
+html.dark .schedule-board .gantt-group .group-count,
+html.dark .schedule-board .cat-group-bar .group-count {
+  background: var(--bg-hover) !important;
+  color: var(--text-3) !important;
+  border: none !important;
+}
+html.dark .schedule-board .status-item em,
+html.dark .schedule-board .section-title,
+html.dark .schedule-board .suggest-price .now,
+html.dark .schedule-board .suggest-cat {
+  color: var(--text-1) !important;
+}
+html.dark .schedule-board .eq-name,
+html.dark .schedule-board .eq-cell .eq-name {
+  color: var(--text-2) !important;
+}
+html.dark .schedule-board .sn,
+html.dark .schedule-board .eq-cell .sn {
+  color: var(--text-3) !important;
+}
+html.dark .schedule-board .gantt {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+html.dark .schedule-board .gantt-head,
+html.dark .schedule-board .gantt-head .gantt-info {
+  background: var(--workbench-canvas) !important;
+  border-color: var(--border) !important;
+}
+html.dark .schedule-board .gantt-info {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+html.dark .schedule-board .gantt-row:hover,
+html.dark .schedule-board .gantt-row:hover .gantt-info {
+  background: var(--bg-hover) !important;
+}
+html.dark .schedule-board .gantt-row {
+  border-bottom-color: rgba(255,255,255,0.04) !important;
+}
+html.dark .schedule-board .st-vacant {
+  background: var(--workbench-divider) !important;
+}
+html.dark .schedule-board .dh-num {
+  color: var(--text-2) !important;
+}
+html.dark .schedule-board .day-head.today .dh-num {
+  color: #fff !important;
+}
+html.dark .schedule-board .suggest-card {
+  background: var(--workbench-surface) !important;
+  border-color: var(--border) !important;
+}
+html.dark .schedule-board .suggest-card.type-last_minute,
+html.dark .schedule-board .suggest-card.type-discount,
+html.dark .schedule-board .suggest-card.type-soft_discount {
+  background: rgba(251,191,36,0.08) !important;
+  border-color: rgba(251,191,36,0.3) !important;
+}
+html.dark .schedule-board .suggest-card.type-weekend_premium,
+html.dark .schedule-board .suggest-card.type-premium,
+html.dark .schedule-board .suggest-card.type-soft_premium {
+  background: rgba(52,211,153,0.08) !important;
+  border-color: rgba(52,211,153,0.3) !important;
+}
+html.dark .schedule-board .suggest-card.type-long_vacant {
+  background: rgba(248,113,113,0.08) !important;
+  border-color: rgba(248,113,113,0.3) !important;
+}
+html.dark .schedule-board .suggest-card.type-hold {
+  background: var(--workbench-surface-raised) !important;
+  border-color: var(--border) !important;
+}
+html.dark .schedule-board .suggest-msg,
+html.dark .schedule-board .suggest-reasons {
+  color: var(--text-2) !important;
+}
+html.dark .schedule-board .suggest-price .plabel,
+html.dark .schedule-board .suggest-price .pref {
+  color: var(--text-3) !important;
+}
+html.dark .schedule-board .suggest-cost {
+  color: var(--text-3) !important;
+}
+html.dark .schedule-board .tier-item {
+  background: var(--workbench-canvas) !important;
+  border-color: var(--border) !important;
+}
+html.dark .schedule-board .tier-now {
+  color: var(--text-1) !important;
+}
+html.dark .schedule-board .tier-days,
+html.dark .schedule-board .tier-base,
+html.dark .schedule-board .tier-missing {
+  color: var(--text-3) !important;
+}
+html.dark .schedule-board .suggest-adj.adj-down { color: #fbbf24 !important; }
+html.dark .schedule-board .suggest-adj.adj-up { color: #34d399 !important; }
+html.dark .schedule-board .suggest-adj.adj-flat { color: var(--text-3) !important; }
+html.dark .schedule-board .guide h4 {
+  color: var(--text-1) !important;
+}
+html.dark .schedule-board .guide p,
+html.dark .schedule-board .guide li {
+  color: var(--text-2) !important;
+}
+html.dark .schedule-board .guide-note {
+  background: var(--bg-hover) !important;
+}
+html.dark .schedule-board .hist-group,
+html.dark .schedule-board .vac-block {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+html.dark .schedule-board .hist-group-head {
+  background: var(--workbench-surface-raised) !important;
+  border-bottom-color: var(--border) !important;
+}
+html.dark .schedule-board .hist-group-head .group-name {
+  color: var(--text-1) !important;
+}
+html.dark .schedule-board .hist-group-head .group-count {
+  background: var(--bg-hover) !important;
+  color: var(--text-3) !important;
+  border: none !important;
+}
+html.dark .schedule-board .hist-group-head .group-stat {
+  color: var(--text-3) !important;
+}
+html.dark .schedule-board .section-note {
+  color: var(--text-3) !important;
+}
+html.dark .schedule-board .guide-btn {
+  color: #b9ceff !important;
+  border-color: rgba(110,160,255,0.45) !important;
+  background: rgba(110,160,255,0.12) !important;
+}
+html.dark .schedule-board .guide-btn:hover {
+  color: #b9d8cd !important;
+  background: rgba(110,160,255,0.2) !important;
+}
+html.dark .schedule-board .suggest-collapse .el-collapse-item__header {
+  background: var(--workbench-canvas) !important;
+  border-color: var(--border) !important;
+  color: var(--text-1) !important;
+}
+html.dark .schedule-board .suggest-collapse .el-collapse-item__wrap {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}

@@ -1,0 +1,83 @@
+:root {
+  --workbench-canvas: #f5f7fa;
+  --workbench-surface: #ffffff;
+  --workbench-surface-raised: #ffffff;
+  --workbench-surface-soft: #f8faff;
+  --workbench-nav: rgba(255, 255, 255, 0.72);
+  --workbench-nav-text: #344054;
+  --workbench-primary: #2f6bff;
+  --workbench-accent: #2f6bff;
+  --workbench-text: #172033;
+  --workbench-text-muted: #667085;
+  --workbench-divider: #dde3ea;
+  --workbench-danger: #d94a52;
+  --workbench-success: #2b8a66;
+  --workbench-warning: #c17b20;
+
+  --workbench-panel-radius: 22px;
+  --workbench-inner-radius: 16px;
+  --workbench-control-radius: 12px;
+  --workbench-chip-radius: 999px;
+  --workbench-sidebar-expanded: 238px;
+  --workbench-sidebar-collapsed: 72px;
+  --workbench-content-max: 1600px;
+  --workbench-header-height: 72px;
+  --workbench-mobile-nav-height: 72px;
+  --workbench-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Legacy UI density, mapped 1:1 to the 238px Workbench sidebar. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --table-header-height: 44px;
+  --table-row-height: 40px;
+  --table-cell-padding-x: 12px;
+  --table-filter-gap: 10px;
+  --table-filter-padding: 16px 18px;
+  --table-pagination-padding: 14px 18px;
+  --table-section-gap: 20px;
+
+  /* One geometry contract for every mobile business-record renderer. */
+  --mobile-record-gap: 12px;
+  --mobile-record-card-padding: 12px;
+  --mobile-record-field-column-gap: 12px;
+  --mobile-record-field-row-gap: 3px;
+  --mobile-record-field-padding: 7px 4px;
+  --mobile-record-action-gap: 8px;
+  --mobile-record-radius: var(--workbench-inner-radius);
+
+  /* Compact text actions that live inside a mobile record card. Their visible
+     contour stays quiet while the generated hit area remains touch friendly. */
+  --mobile-inline-action-visual-height: 38px;
+  --mobile-inline-action-hit-height: 44px;
+  --mobile-inline-action-gap: 6px;
+  --mobile-inline-action-radius: 10px;
+
+  --workbench-glass-opacity: 0.72;
+  --workbench-glass: rgba(255, 255, 255, var(--workbench-glass-opacity));
+  --workbench-liquid-tint: rgba(222, 233, 255, 0.78);
+  --workbench-liquid-highlight: rgba(255, 255, 255, 0.64);
+  --workbench-glass-thick: rgba(255, 255, 255, 0.84);
+  --workbench-glass-blur: blur(18px) saturate(135%);
+  --workbench-glass-border: rgba(255, 255, 255, 0.68);
+  --workbench-shadow: 0 18px 50px rgba(18, 32, 61, 0.08), 0 2px 10px rgba(18, 32, 61, 0.04);
+  --workbench-shadow-soft: 0 10px 30px rgba(18, 32, 61, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --workbench-shadow-floating: 0 24px 70px rgba(18, 32, 61, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+
+  --workbench-motion-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --workbench-motion-sheet: 180ms cubic-bezier(0.2, 0, 0, 1);
+  --workbench-transition: var(--workbench-motion-fast);
+  --workbench-font: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --table-header-height: 40px;
+    --table-row-height: 38px;
+    --table-cell-padding-x: 11px;
+  }
+}

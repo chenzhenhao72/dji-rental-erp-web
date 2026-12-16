@@ -1,0 +1,37 @@
+{
+  "name": "dji-vue",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:legacy": "node --test tests/mediaCompressArchitecture.test.mjs tests/orderPricingArchitecture.test.mjs tests/scheduleDisabledVisibility.test.mjs tests/scheduleOptimizationArchitecture.test.mjs tests/scheduleBoardOrdering.test.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "@phosphor-icons/vue": "^2.2.1",
+    "@zxing/browser": "0.1.5",
+    "@zxing/library": "0.21.3",
+    "axios": "^1.6.0",
+    "echarts": "^5.5.0",
+    "element-plus": "^2.8.0",
+    "jsqr": "^1.4.0",
+    "mediabunny": "^1.55.2",
+    "pinia": "^2.1.7",
+    "pinia-persistedstate-plugin": "^0.1.0",
+    "sortablejs": "1.15.7",
+    "vue": "^3.4.0",
+    "vue-router": "^4.2.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "@vue/test-utils": "^2.4.11",
+    "jsdom": "^25.0.1",
+    "playwright": "^1.62.1",
+    "vite": "^5.0.0",
+    "vite-plugin-compression": "^0.5.1",
+    "vitest": "^2.1.9"
+  }
+}
